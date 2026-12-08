@@ -10,6 +10,7 @@ function html(text){
  text=text.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,tag=>submission.test(tag)&&tag.length<16000?'':tag);
  if(/<head\b[^>]*>/i.test(text))return text.replace(/<head\b[^>]*>/i,tag=>tag+meta);
  if(/<html\b[^>]*>/i.test(text))return text.replace(/<html\b[^>]*>/i,tag=>tag+'<head>'+meta+'</head>');
+ if(/^\s*<!doctype\b[^>]*>/i.test(text))return text.replace(/^(\s*<!doctype\b[^>]*>)/i,tag=>tag+meta);
  return meta+text;
 }
 function validHtml(text){return html(text)===text||/<meta\s+name="robots"\s+content="noindex,nofollow,noarchive,nosnippet,noimageindex"\s*\/?>/i.test(text)&&!submission.test(text);}
