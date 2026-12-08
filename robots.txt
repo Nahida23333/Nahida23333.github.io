@@ -1,0 +1,3 @@
+# Public access is allowed so crawlers can read the noindex directives.
+User-agent: *
+Allow: /
